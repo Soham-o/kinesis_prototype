@@ -1,14 +1,14 @@
 # Kinesis: Biometric Crowd Orchestration System
 
 ## Overview
-Kinesis is an AI-driven system that simulates and manages crowd behavior in large-scale stadium environments using real-time data, predictive modeling, and intelligent intervention.
+Kinesis is a Streamlit prototype that simulates crowd behavior in a stadium and tests how interventions change crowding. It runs on simulated data (800 agents); it is not connected to live sensors.
 
 ## Features
 - Real-time crowd simulation (agent-based)
-- AI risk detection (density + velocity + panic)
-- Biometric zone monitoring (heart rate simulation)
-- GenAI Command Interface (natural language control)
-- AI ON/OFF comparison (baseline vs optimized)
+- Rule-based risk scoring (density + velocity + panic)
+- Simulated heart-rate signal per zone
+- Text command console (keyword matching; no language model yet, Gemini is a planned upgrade)
+- Interventions ON/OFF comparison (baseline vs optimized)
 - Live visualization (heatmap, flow, predictions)
 
 ## Tech Stack

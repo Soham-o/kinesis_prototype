@@ -53,10 +53,10 @@ with st.sidebar:
     
     # --- INSERT NEW FEATURE HERE ---
     st.markdown("---")
-    st.subheader("💬 GenAI Copilot")
+    st.subheader("💬 Command Console")
     st.markdown("<p style='font-size: 0.8em; color: #888;'>Talk to the stadium infrastructure:</p>", unsafe_allow_html=True)
     # --- ADD THIS CAPTION ---
-    st.caption("⚡ Powered by simulated Gemini-style natural language control")
+    st.caption("Matches keywords such as \"evacuate zone 2\" (no language model)")
     
     user_command = st.text_input(
     "Command Input:",
