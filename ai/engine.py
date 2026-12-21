@@ -120,7 +120,7 @@ class KinesisAI:
         # Sanitize input: lowercase and strip trailing/leading spaces
         cmd = command.lower().strip()
         self.decision_log.insert(0, f"🗣️ OPERATOR: '{command[:100]}'") # Capped at 100 chars for safety
-        # 1. Intent Extraction (Simulated Embeddings)
+        # 1. Intent Extraction (keyword matching)
         is_emergency = any(w in cmd for w in ["fire", "emergency", "panic", "evacuate", "crush", "threat"])
         is_halftime = any(w in cmd for w in ["halftime", "food", "rush", "concessions", "hungry"])
         is_optimize = any(w in cmd for w in ["optimize", "balance", "smooth", "flow", "fix"])
@@ -135,14 +135,14 @@ class KinesisAI:
 
         # 3. Action Mapping & Execution
         if is_emergency:
-            self.decision_log.insert(0, "🧠 KINESIS LLM: High-threat intent parsed. Activating Emergency Surge.")
+            self.decision_log.insert(0, "🧠 KINESIS: High-threat intent parsed. Activating Emergency Surge.")
             self.trigger_intervention("Emergency Surge!")
             if target_zone:
                 self.decision_log.insert(0, f"⚠️ TACTICAL: Prioritizing rapid evacuation away from Zone {target_zone}.")
                 self._evacuate_zone(target_zone)
                 
         elif target_zone and is_clear:
-            self.decision_log.insert(0, f"🧠 KINESIS LLM: Localized spatial clearing requested for Zone {target_zone}.")
+            self.decision_log.insert(0, f"🧠 KINESIS: Localized spatial clearing requested for Zone {target_zone}.")
             self.sim.ai_enabled = True
             self.sim.pheromones_active = True
             self.state = f"Clearing Zone {target_zone}"
@@ -150,18 +150,18 @@ class KinesisAI:
             self._evacuate_zone(target_zone)
             
         elif is_halftime:
-            self.decision_log.insert(0, "🧠 KINESIS LLM: Sustenance egress detected. Deploying vendor pheromones.")
+            self.decision_log.insert(0, "🧠 KINESIS: Sustenance egress detected. Deploying vendor pheromones.")
             self.trigger_intervention("Halftime Rush")
             
         elif is_optimize:
-            self.decision_log.insert(0, "🧠 KINESIS LLM: Flow optimization requested. Engaging ambient routing.")
+            self.decision_log.insert(0, "🧠 KINESIS: Flow optimization requested. Engaging ambient routing.")
             self.sim.ai_enabled = True
             self.sim.pheromones_active = True
             self.state = "Nominal Optimization"
             self.sim.panic_multiplier = 1.0
             
         else:
-            self.decision_log.insert(0, "❓ KINESIS LLM: Intent ambiguous. Awaiting clearer spatial directives.")
+            self.decision_log.insert(0, "❓ KINESIS: Intent ambiguous. Awaiting clearer spatial directives.")
 
         # Keep UI log clean (show last 5 messages)
         self.decision_log = self.decision_log[:5]
